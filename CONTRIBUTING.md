@@ -1,55 +1,91 @@
-# Contributing to Odisha Students Code Community
+# Contributing to Odisha Students Code Community (OSCC)
 
-Thank you for helping improve the OSCC website and community spaces. Whether you are fixing a typo, refining mobile spacing, or building a new page section, pull requests are welcome.
+<div align="center">
 
-By participating, you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+[![Open Source](https://img.shields.io/badge/Open_Source-Community-0B0D10?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Odisha-Students-Code-Community)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=for-the-badge)](https://github.com/orgs/Odisha-Students-Code-Community/repositories)
+[![First Timers Friendly](https://img.shields.io/badge/First_Timers-Friendly-blue?style=for-the-badge)](https://github.com/Odisha-Students-Code-Community/Odisha-Students-Code-Community.github.io)
+[![Code of Conduct](https://img.shields.io/badge/Code_of_Conduct-v2.1-blueviolet?style=for-the-badge)](CODE_OF_CONDUCT.md)
+
+</div>
+
+Thank you for contributing to **Odisha Students Code Community (OSCC)**! We build open, unfinished software in public so students across Odisha can learn real engineering habits together.
+
+This document serves as the baseline contribution guide for repositories under [github.com/Odisha-Students-Code-Community](https://github.com/Odisha-Students-Code-Community).
+
+---
+
+## Code of Conduct
+
+By participating in OSCC repositories or discussions, you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md). Be kind, constructive, and patient with beginners.
 
 ---
 
 ## Ways to Contribute
 
-- **UI & Responsive Fixes:** Improve spacing, accessibility, Light/Dark contrast, or mobile layouts.
-- **Documentation:** Clarify setup instructions, fix broken links, or improve onboarding guides.
-- **Bug Reports:** Open an issue with clear steps to reproduce and screenshots if visual.
-- **Project Proposals:** Propose an unfinished open-source project using the `project_proposal.yml` issue template.
+You don't need to be an expert to contribute meaningfully:
+
+- Fix bugs, broken links, or typos
+- Pick up `good first issue` tasks or unfinished features
+- Improve documentation, setup guides, and examples
+- Report bugs or propose thoughtful feature ideas
+- Help review open pull requests and test changes locally
+- Pitch a new unfinished project for students to build together
+
+---
+
+## Before You Open a Pull Request
+
+1. Check if an issue already exists for the bug or feature.
+2. Read the target repository's `README.md` and setup instructions.
+3. Keep your change focused on one clear task.
+4. Fork the repo and branch from `main` (direct pushes to `main` are disabled by branch protection).
+5. Test your change locally (or double-check Markdown and links for docs-only PRs).
 
 ---
 
 ## Pull Request Workflow
 
-1. **Find or open an issue.** Comment on an existing issue before starting so contributors do not duplicate work.
-2. **Fork the repository.** Create a copy under your GitHub account.
-3. **Clone your fork locally:**
-   ```bash
-   git clone https://github.com/<YOUR_USERNAME>/Odisha-Students-Code-Community.github.io.git
-   cd Odisha-Students-Code-Community.github.io
-   ```
-4. **Create a focused branch.** Direct pushes to `main` are protected:
-   ```bash
-   git checkout -b feat/short-description
-   # or
-   git checkout -b fix/short-description
-   ```
-5. **Install, run, and verify locally:**
-   ```bash
-   npm install
-   npm run dev
-   npm run build
-   ```
-   Confirm there are zero TypeScript/build errors, zero console errors, and clean layouts on both desktop and mobile in Light and Dark mode.
-6. **Commit using Conventional Commits:**
-   ```bash
-   git commit -m "fix(mobile): tighten spacing on district grid"
-   ```
-   Prefixes: `feat:`, `fix:`, `docs:`, `style:`, `refactor:`.
-7. **Push and open a pull request:**
-   ```bash
-   git push origin feat/short-description
-   ```
-   Reference the related issue (for example, `Closes #12`) and attach screenshots for visual changes.
+1. **Fork & clone** the repository.
+2. **Create a branch** with a descriptive name: `feat/add-page`, `fix/broken-link`, or `docs/update-setup`.
+3. **Write clear commits** using Conventional Commits (`feat:`, `fix:`, `docs:`, `style:`, `chore:`).
+4. **Never commit secrets** (`.env` files, API keys, tokens, or unrelated generated files).
+5. **Open a Pull Request** against `main`, link the related issue (e.g., `Closes #12`), and add screenshots for UI changes.
+
+Maintainers from `@Odisha-Students-Code-Community/core-maintainers` will review your PR and share constructive feedback.
 
 ---
 
-## Review Process
+## Proposing a New Repo or Unfinished Project
 
-Every pull request requires at least one approving maintainer review before merging into `main`. Reviews focus on clarity, accessibility, and keeping the codebase lean.
+Member repository creation is disabled to keep the organization tidy. To pitch a new open-source project or bring a work-in-progress prototype into OSCC, open a **[Project Proposal issue](https://github.com/Odisha-Students-Code-Community/.github/issues/new?template=project_proposal.yml)**.
+
+---
+
+## Good First Contributions
+
+If this is your first open-source contribution, start with:
+
+- **[Odisha-Students-Code-Community.github.io](https://github.com/Odisha-Students-Code-Community/Odisha-Students-Code-Community.github.io)** — Vite + React + TypeScript website, great for first PRs
+- Fixing typos, broken links, or unclear setup steps in any repository
+- Adding accessibility improvements, responsiveness fixes, or missing labels
+
+---
+
+## Resources & Contact
+
+- **Official Website:** [odisha-students-code-community.github.io](https://odisha-students-code-community.github.io/)
+- **Join via Connect Bot:** [Odisha-Students-Code-Community/Connect](https://github.com/Odisha-Students-Code-Community/Connect)
+- **All Repositories:** [github.com/orgs/Odisha-Students-Code-Community/repositories](https://github.com/orgs/Odisha-Students-Code-Community/repositories)
+- **Support Guide:** [SUPPORT.md](https://github.com/Odisha-Students-Code-Community/.github/blob/main/SUPPORT.md)
+- **Security Reports:** [oscc.community@gmail.com](mailto:oscc.community@gmail.com) (see [SECURITY.md](SECURITY.md))
+
+---
+
+<div align="center">
+
+**Made with ❤️ by the Odisha Students Code Community**
+
+© 2026 Odisha Students Code Community (OSCC)
+
+</div>
