@@ -21,6 +21,7 @@
   --band-bg: #0b0b0b;
   --band-fg: #eceae4;
   --band-muted: #a3a098;
+  --footer-bg: #060606;
 
   --rule: 1px solid #0b0b0b;
   --rule-hair: 1px solid rgba(11, 11, 11, 0.22);
@@ -53,6 +54,7 @@
   --band-bg: #181816;
   --band-fg: #eceae4;
   --band-muted: #a3a098;
+  --footer-bg: #070707;
 
   --rule: 1px solid rgba(236, 234, 228, 0.72);
   --rule-hair: 1px solid rgba(236, 234, 228, 0.18);
@@ -1398,8 +1400,10 @@ p {
 
 /* Footer */
 .sheet-footer {
-  background: var(--band-bg);
+  background: var(--footer-bg);
   color: var(--band-fg);
+  border-top: 3px solid var(--crimson);
+  position: relative;
 }
 
 .footer-top {
@@ -2081,17 +2085,28 @@ p {
   }
 
   .footer-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .footer-col {
+  .footer-col:first-child {
+    grid-column: 1 / -1;
     border-right: none;
     border-bottom: var(--rule-dark);
-    padding: 1.5rem var(--pad-x);
   }
 
   .footer-col:last-child {
-    border-bottom: none;
+    grid-column: 1 / -1;
+    border-top: var(--rule-dark);
+    border-right: none;
+  }
+
+  .footer-col {
+    padding: 1.5rem var(--pad-x);
+  }
+
+  .footer-colophon {
+    padding: 1.15rem var(--pad-x) 1.35rem;
+    font-size: 0.65rem;
   }
 
   .index-row {
