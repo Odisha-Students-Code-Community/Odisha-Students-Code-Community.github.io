@@ -35,9 +35,10 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
   --rail-w: 54px;
-  --topbar-h: 58px;
-  --pad-x: clamp(1rem, 3.8vw, 3.5rem);
-  --pad-y: clamp(2.5rem, 6vw, 5.5rem);
+  --topbar-h: 62px;
+  --pad-x: clamp(1.35rem, 4.5vw, 4rem);
+  --pad-y: clamp(3.5rem, 7.5vw, 6.25rem);
+  --card-gap: clamp(1.15rem, 2.4vw, 1.85rem);
 }
 
 [data-theme='dark'] {
@@ -1098,6 +1099,7 @@ p {
 /* Exposed Section Frame */
 .sheet-section {
   border-bottom: var(--rule);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .sheet-section-head {
@@ -1105,9 +1107,9 @@ p {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.25rem;
-  padding: clamp(2.25rem, 4.5vw, 3.25rem) var(--pad-x);
-  border-bottom: var(--rule);
+  gap: 1.5rem;
+  padding: clamp(3rem, 5.5vw, 4.5rem) var(--pad-x) clamp(2rem, 4vw, 2.75rem);
+  border-bottom: var(--rule-hair);
 }
 
 .section-index {
@@ -1212,12 +1214,15 @@ p {
   font-size: 0.96rem;
 }
 
-/* Broadsheet Editorial Rows */
+/* Broadsheet Editorial Rows — roomy and unhurried */
 .index-row {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: clamp(1.25rem, 3vw, 2.5rem);
   border-bottom: var(--rule-hair);
   background: var(--concrete);
+  padding-inline: var(--pad-x);
+  transition: background-color 0.14s ease;
 }
 
 .index-row:last-child {
@@ -1229,29 +1234,30 @@ p {
 }
 
 .index-row-num {
-  padding: 1.75rem 1.25rem;
-  border-right: var(--rule-hair);
+  padding: clamp(2rem, 3.5vw, 2.75rem) 0;
+  border-right: none;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--crimson);
 }
 
 .index-row-title {
-  padding: 1.75rem var(--pad-x) 1.75rem 1.75rem;
-  border-right: var(--rule-hair);
+  padding: clamp(2rem, 3.5vw, 2.75rem) 0;
+  border-right: none;
   font-family: var(--font-subdisplay);
   font-weight: 800;
   font-size: clamp(1.25rem, 2.2vw, 1.75rem);
   text-transform: uppercase;
-  line-height: 1.06;
+  line-height: 1.12;
   letter-spacing: -0.02em;
 }
 
 .index-row-body {
-  padding: 1.75rem var(--pad-x) 1.75rem 1.75rem;
+  padding: clamp(2rem, 3.5vw, 2.75rem) 0;
   color: var(--ink-muted);
-  font-size: 0.95rem;
+  font-size: 0.97rem;
+  line-height: 1.72;
   min-width: 0;
 }
 
@@ -1296,35 +1302,33 @@ p {
   border-color: var(--crimson);
 }
 
-/* 2-Col & 3-Col Flush Structural Splits */
+/* 2-Col & 3-Col Airy Card Grids */
 .flush-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--card-gap);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) var(--pad-x);
 }
 
 .flush-2 > .flush-cell {
-  padding: clamp(2rem, 4vw, 3rem) var(--pad-x);
-  border-right: var(--rule);
-  border-bottom: var(--rule-hair);
-}
-
-.flush-2 > .flush-cell:nth-child(2n) {
-  border-right: none;
+  padding: clamp(1.75rem, 3.5vw, 2.6rem);
+  border: var(--rule-hair);
+  background: var(--paper);
+  min-width: 0;
 }
 
 .flush-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--card-gap);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) var(--pad-x);
 }
 
 .flush-3 > .flush-cell {
-  padding: clamp(1.75rem, 3.5vw, 2.5rem) var(--pad-x);
-  border-right: var(--rule);
-  border-bottom: var(--rule-hair);
-}
-
-.flush-3 > .flush-cell:nth-child(3n) {
-  border-right: none;
+  padding: clamp(1.75rem, 3.2vw, 2.4rem);
+  border: var(--rule-hair);
+  background: var(--paper);
+  min-width: 0;
 }
 
 /* Filter Bar (Events) */
@@ -1363,14 +1367,14 @@ p {
 .district-matrix {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  border-top: var(--rule);
+  gap: 0.75rem;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) var(--pad-x);
 }
 
 .district-item {
-  padding: 0.95rem 1.1rem;
-  border-right: var(--rule-hair);
-  border-bottom: var(--rule-hair);
-  background: var(--concrete);
+  padding: 1.05rem 1.15rem;
+  border: var(--rule-hair);
+  background: var(--paper);
   display: flex;
   align-items: center;
 }
@@ -1555,15 +1559,17 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 76px;
-  padding: 1.15rem var(--pad-x);
-  border-bottom: var(--rule-hair);
+  min-height: 78px;
+  padding: 1.25rem 1.5rem;
+  border: var(--rule-hair);
+  background: var(--paper);
   color: var(--carbon);
+  margin-bottom: 0.75rem;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .channel-row:last-child {
-  border-bottom: none;
+  margin-bottom: 0;
 }
 
 .channel-row:hover {
@@ -1611,19 +1617,17 @@ p {
 .faq-list {
   display: flex;
   flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) var(--pad-x);
 }
 
 .faq-item {
-  border-bottom: var(--rule-hair);
-  background: var(--concrete);
-}
-
-.faq-item:last-child {
-  border-bottom: none;
+  border: var(--rule-hair);
+  background: var(--paper);
 }
 
 .faq-item.is-open {
-  background: var(--paper);
+  border-color: var(--carbon);
 }
 
 .faq-trigger {
@@ -1632,7 +1636,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: 1.35rem var(--pad-x);
+  padding: 1.45rem 1.6rem;
   border: none;
   background: transparent;
   text-align: left;
@@ -1663,11 +1667,11 @@ p {
 }
 
 .faq-answer {
-  padding: 0 var(--pad-x) 1.5rem;
+  padding: 0 1.6rem 1.6rem;
   max-width: 68ch;
   color: var(--ink-muted);
   font-size: 0.96rem;
-  line-height: 1.7;
+  line-height: 1.72;
 }
 
 .raw-checklist {
