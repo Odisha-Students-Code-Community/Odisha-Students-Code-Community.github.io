@@ -24,7 +24,7 @@ export const NAV_ROUTES = [
   { to: '/', label: 'Home', short: 'Home' },
   { to: '/repos', label: 'Repos', short: 'Repos' },
   { to: '/contribute', label: 'Contribute', short: 'Guide' },
-  { to: '/community', label: 'Community', short: 'Community' },
+  { to: '/community', label: 'Community', short: 'Team' },
   { to: '/events', label: 'Events', short: 'Events' }
 ] as const;
 

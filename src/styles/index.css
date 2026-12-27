@@ -1545,6 +1545,56 @@ p {
 }
 
 /* Check List */
+.channel-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 76px;
+  padding: 1.15rem var(--pad-x);
+  border-bottom: var(--rule-hair);
+  color: var(--carbon);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.channel-row:last-child {
+  border-bottom: none;
+}
+
+.channel-row:hover {
+  background: var(--carbon);
+  color: var(--concrete);
+}
+
+.channel-row:hover .channel-note {
+  color: var(--ink-on-dark-muted);
+}
+
+.channel-row:hover .channel-arrow {
+  transform: translate(3px, -3px);
+  color: var(--crimson);
+}
+
+.channel-name {
+  font-family: var(--font-subdisplay);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.channel-note {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.channel-arrow {
+  flex-shrink: 0;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .card-subdisplay {
   font-family: var(--font-subdisplay);
   font-weight: 800;
