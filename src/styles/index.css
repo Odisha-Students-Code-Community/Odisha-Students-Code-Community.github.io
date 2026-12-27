@@ -485,7 +485,7 @@ p {
 .hero-with-carousel {
   position: relative;
   overflow: hidden;
-  min-height: clamp(260px, 38vw, 470px);
+  min-height: clamp(420px, 66vh, 680px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -518,12 +518,12 @@ p {
 }
 
 .hero-bg-slide.active {
-  opacity: 0.42;
+  opacity: 0.62;
   transform: scale(1);
 }
 
 [data-theme='dark'] .hero-bg-slide.active {
-  opacity: 0.32;
+  opacity: 0.5;
 }
 
 .hero-bg-scrim {

@@ -21,18 +21,41 @@ export function Reveal({ children, className = '', delay = 0, style }: RevealPro
       return;
     }
 
+    const revealIfPast = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 100) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfPast()) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
           setVisible(true);
           observer.disconnect();
+          window.removeEventListener('scroll', onScroll);
         }
       },
-      { threshold: 0.04, rootMargin: '0px 0px 80px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px 100px 0px' }
     );
 
+    const onScroll = () => {
+      if (revealIfPast()) {
+        observer.disconnect();
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (
