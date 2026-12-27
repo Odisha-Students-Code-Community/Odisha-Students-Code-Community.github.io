@@ -21,11 +21,10 @@ function ScrollToTop() {
 }
 
 function RouteFrame() {
-  const { pathname } = useLocation();
   return (
     <PageTransition>
-      <div key={pathname} className="page-enter">
-        <Routes>
+      {(displayLocation) => (
+        <Routes location={displayLocation}>
           <Route path="/" element={<HomePage />} />
           <Route path="/repos" element={<ReposPage />} />
           <Route path="/contribute" element={<ContributePage />} />
@@ -33,7 +32,7 @@ function RouteFrame() {
           <Route path="/events" element={<EventsPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
-      </div>
+      )}
     </PageTransition>
   );
 }

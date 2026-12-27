@@ -869,20 +869,44 @@ p {
 .pt-tile {
   background: var(--concrete);
   opacity: 0;
-  transform: scale(0.92);
-  transition: opacity 0.14s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.96);
 }
 
-.pt-entering .pt-tile,
+.pt-entering .pt-tile {
+  animation: pt-tile-in 0.17s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .pt-hold .pt-tile {
   opacity: 1;
   transform: scale(1.01);
 }
 
 .pt-leaving .pt-tile {
-  opacity: 0;
-  transform: scale(0.92);
+  opacity: 1;
+  transform: scale(1.01);
+  animation: pt-tile-out 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pt-tile-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+}
+
+@keyframes pt-tile-out {
+  from {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
 }
 
 .pt-stamp {
@@ -895,7 +919,7 @@ p {
   color: var(--carbon);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.16s ease;
+  transition: opacity 0.2s ease;
 }
 
 .pt-hold .pt-stamp {
@@ -959,20 +983,20 @@ p {
 }
 
 .pt-hold .pt-seg {
-  animation: pt-seg-fill 0.11s linear forwards;
+  animation: pt-seg-fill 0.18s linear forwards;
 }
 
 .pt-hold .pt-seg.s1 {
   animation-delay: 0s;
 }
 .pt-hold .pt-seg.s2 {
-  animation-delay: 0.1s;
+  animation-delay: 0.18s;
 }
 .pt-hold .pt-seg.s3 {
-  animation-delay: 0.2s;
+  animation-delay: 0.36s;
 }
 .pt-hold .pt-seg.s4 {
-  animation-delay: 0.3s;
+  animation-delay: 0.54s;
 }
 
 @keyframes pt-seg-fill {

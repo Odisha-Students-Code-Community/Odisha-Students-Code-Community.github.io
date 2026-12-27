@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, type Location } from 'react-router-dom';
 
 const ROUTE_LABELS: Record<string, string> = {
   '/': 'HOME',
@@ -11,7 +11,7 @@ const ROUTE_LABELS: Record<string, string> = {
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ/#+-';
 
-type Phase = 'idle' | 'prep' | 'entering' | 'hold' | 'leaving';
+type Phase = 'idle' | 'entering' | 'hold' | 'leaving';
 
 function buildOrder(count: number, seed: number): number[] {
   const arr = Array.from({ length: count }, (_, i) => i);
@@ -29,7 +29,7 @@ function buildOrder(count: number, seed: number): number[] {
 }
 
 interface PageTransitionProps {
-  children: React.ReactNode;
+  children: (location: Location) => React.ReactNode;
 }
 
 export function PageTransition({ children }: PageTransitionProps) {
@@ -85,16 +85,12 @@ export function PageTransition({ children }: PageTransitionProps) {
     clearTimers();
     const nextName = ROUTE_LABELS[location.pathname] ?? 'HOME';
     setTargetLabel(nextName);
-    setLabel(nextName);
-    setSeed((prev) => prev + 17);
-    setPhase('prep');
+    setLabel(nextName.replace(/./g, '#'));
+    setSeed((prev) => prev + 19);
+    // Start immediately on the first render — keyframes animate with zero rAF delay
+    setPhase('entering');
 
-    // Trigger transition on next paint so tiles smoothly animate in
-    const rafId = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => setPhase('entering'));
-    });
-
-    // Phase 2: once tiles cover viewport, swap route & show cover stamp with quick scramble decode
+    // Phase 2: once tiles cover viewport, swap route & display cover stamp
     timersRef.current.push(
       window.setTimeout(() => {
         setDisplayedLocation(location);
@@ -112,34 +108,31 @@ export function PageTransition({ children }: PageTransitionProps) {
               })
               .join('')
           );
-          iteration += 0.7;
+          iteration += 0.5;
           if (iteration >= nextName.length) {
             if (scrambleRef.current) window.clearInterval(scrambleRef.current);
             scrambleRef.current = null;
             setLabel(nextName);
           }
-        }, 28);
-      }, 330)
+        }, 36);
+      }, 380)
     );
 
-    // Phase 3: peel tiles away to reveal the new page
+    // Phase 3: peel tiles away smoothly to reveal the new page
     timersRef.current.push(
       window.setTimeout(() => {
         setPhase('leaving');
-      }, 790)
+      }, 1160)
     );
 
-    // Phase 4: idle
+    // Phase 4: clean unmount
     timersRef.current.push(
       window.setTimeout(() => {
         setPhase('idle');
-      }, 1150)
+      }, 1640)
     );
 
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      clearTimers();
-    };
+    return () => clearTimers();
   }, [location.pathname]);
 
   const active = phase !== 'idle';
@@ -147,7 +140,7 @@ export function PageTransition({ children }: PageTransitionProps) {
   return (
     <>
       <div key={displayedLocation.pathname} className="route-stage">
-        {children}
+        {children(displayedLocation)}
       </div>
 
       {active && (
@@ -156,7 +149,7 @@ export function PageTransition({ children }: PageTransitionProps) {
           aria-hidden="true"
           data-phase={phase}
         >
-          {/* Randomized square pixel-tile grid */}
+          {/* Randomized square pixel-tile grid — keyframe driven for instant start */}
           <div
             className="pt-grid"
             style={{
@@ -168,9 +161,9 @@ export function PageTransition({ children }: PageTransitionProps) {
               const delay = Math.round((rank / totalTiles) * 210);
               return (
                 <span
-                  key={i}
+                  key={`${seed}-${i}`}
                   className="pt-tile"
-                  style={{ transitionDelay: `${delay}ms` }}
+                  style={{ animationDelay: `${delay}ms` }}
                 />
               );
             })}
@@ -180,7 +173,7 @@ export function PageTransition({ children }: PageTransitionProps) {
           <div className="pt-stamp">
             <div className="pt-meta">
               <span>Odisha Students Code Community</span>
-              <span>{targetLabel === 'HOME' ? 'Main page' : 'Switching page'}</span>
+              <span>{targetLabel === 'HOME' ? 'Main page' : 'In transit'}</span>
             </div>
 
             <div className="pt-center">
@@ -195,7 +188,7 @@ export function PageTransition({ children }: PageTransitionProps) {
 
             <div className="pt-foot">
               <span>OSCC · Odisha, India</span>
-              <span>Loading</span>
+              <span>Loading route</span>
             </div>
           </div>
         </div>
