@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { Reveal } from '../components/Reveal';
 import { ODISHA_DISTRICTS, ORG, ORG_TEAMS, VALUES } from '../data/org';
 
 const CHANNELS = [
@@ -8,6 +9,24 @@ const CHANNELS = [
   { name: 'WhatsApp Channel', note: 'Announcements only', href: ORG.whatsappChannel },
   { name: 'Bluesky', note: 'Public updates', href: ORG.bluesky },
   { name: 'LinkedIn', note: 'Organization updates', href: ORG.linkedin }
+] as const;
+
+const CAMPUS_STEPS = [
+  {
+    num: '1',
+    title: 'Gather a small group',
+    body: 'Even five curious students in a lab or study hall is enough to run your first Git & PR sprint.'
+  },
+  {
+    num: '2',
+    title: 'Coordinate with maintainers',
+    body: 'Open an issue before your date so maintainers can point you to beginner-friendly tasks and be around to review PRs.'
+  },
+  {
+    num: '3',
+    title: 'Ship small, real PRs',
+    body: 'Focus on helping every attendee finish one real fork, branch, commit, and pull request before wrapping up.'
+  }
 ] as const;
 
 export function CommunityPage() {
@@ -29,12 +48,12 @@ export function CommunityPage() {
           </div>
         </div>
         <div>
-          {VALUES.map((val) => (
-            <div key={val.num} className="index-row">
+          {VALUES.map((val, i) => (
+            <Reveal key={val.num} delay={i * 50} className="index-row">
               <div className="index-row-num">{val.num}</div>
               <div className="index-row-title">{val.title}</div>
               <div className="index-row-body">{val.body}</div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -62,29 +81,49 @@ export function CommunityPage() {
         <div className="flush-3">
           <div className="flush-cell">
             <span className="section-index">First</span>
-            <h3 style={{ fontFamily: 'var(--font-subdisplay)', fontSize: '1.25rem', textTransform: 'uppercase' }}>
-              Open the invite form
-            </h3>
+            <h3 className="card-subdisplay">Open the invite form</h3>
             <p style={{ color: 'var(--ink-muted)', marginTop: '0.55rem', fontSize: '0.93rem' }}>
               Submit the invitation issue template on GitHub.
             </p>
           </div>
           <div className="flush-cell">
             <span className="section-index">Second</span>
-            <h3 style={{ fontFamily: 'var(--font-subdisplay)', fontSize: '1.25rem', textTransform: 'uppercase' }}>
-              Bot sends invite
-            </h3>
+            <h3 className="card-subdisplay">Bot sends invite</h3>
             <p style={{ color: 'var(--ink-muted)', marginTop: '0.55rem', fontSize: '0.93rem' }}>
               GitHub Actions checks your handle and invites you with read-only base access.
             </p>
           </div>
           <div className="flush-cell">
             <span className="section-index">Third</span>
-            <h3 style={{ fontFamily: 'var(--font-subdisplay)', fontSize: '1.25rem', textTransform: 'uppercase' }}>
-              Accept and join
-            </h3>
+            <h3 className="card-subdisplay">Accept and join</h3>
             <p style={{ color: 'var(--ink-muted)', marginTop: '0.55rem', fontSize: '0.93rem' }}>
               Accept the invite from your email or GitHub notifications to join the team.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="sheet-section" style={{ background: 'var(--paper)' }}>
+        <div className="flush-2">
+          <div className="flush-cell">
+            <span className="section-index">Governance</span>
+            <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)' }}>
+              Decisions in the open
+            </h2>
+            <p style={{ color: 'var(--ink-muted)', marginTop: '0.8rem', fontSize: '0.95rem', lineHeight: 1.7 }}>
+              New repositories, breaking changes, and policy updates are discussed in
+              GitHub issues so anyone can read the reasoning behind a choice. There are no
+              secret backroom rules.
+            </p>
+          </div>
+          <div className="flush-cell">
+            <span className="section-index">Stewardship</span>
+            <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)' }}>
+              How you earn maintain access
+            </h2>
+            <p style={{ color: 'var(--ink-muted)', marginTop: '0.8rem', fontSize: '0.95rem', lineHeight: 1.7 }}>
+              Students who consistently review pull requests, triage issues thoughtfully,
+              and help newcomers get invited to help maintain projects.
             </p>
           </div>
         </div>
@@ -106,6 +145,36 @@ export function CommunityPage() {
               <p style={{ color: 'var(--ink-muted)', marginTop: '0.55rem', fontSize: '0.94rem' }}>
                 {team.scope}
               </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="sheet-section">
+        <div className="sheet-section-head">
+          <div>
+            <span className="section-index">Campus sprints</span>
+            <h2 className="section-heading">Start a local session</h2>
+            <p className="section-lead">
+              Bring OSCC to your college or district without waiting for a big conference.
+            </p>
+          </div>
+          <a
+            href={ORG.hostEventUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-raw btn-raw-sm"
+          >
+            Propose a Session
+            <ArrowUpRight size={13} />
+          </a>
+        </div>
+        <div>
+          {CAMPUS_STEPS.map((step) => (
+            <div key={step.num} className="index-row">
+              <div className="index-row-num">{step.num}</div>
+              <div className="index-row-title">{step.title}</div>
+              <div className="index-row-body">{step.body}</div>
             </div>
           ))}
         </div>
@@ -145,9 +214,7 @@ export function CommunityPage() {
               style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.25rem' }}
             >
               <div>
-                <h3 style={{ fontFamily: 'var(--font-subdisplay)', fontSize: '1.2rem', textTransform: 'uppercase' }}>
-                  {ch.name}
-                </h3>
+                <h3 className="card-subdisplay">{ch.name}</h3>
                 <p style={{ color: 'var(--ink-muted)', fontSize: '0.9rem', marginTop: '0.35rem' }}>
                   {ch.note}
                 </p>
