@@ -197,7 +197,7 @@ export function ContributePage() {
             </div>
           </div>
 
-          <div className="flush-cell" style={{ background: 'var(--band-bg)', color: 'var(--band-fg)' }}>
+          <div className="flush-cell" style={{ background: 'var(--band-bg)', color: 'var(--band-fg)', padding: 'clamp(2rem, 4vw, 3rem)' }}>
             <span className="section-index">Branch rules</span>
             <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.3rem)', color: 'var(--band-fg)' }}>
               Review standards

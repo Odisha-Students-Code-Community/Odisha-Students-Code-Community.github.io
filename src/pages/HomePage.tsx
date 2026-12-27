@@ -201,7 +201,7 @@ export function HomePage() {
               We focus on working software and real pull requests.
             </p>
           </Reveal>
-          <Reveal delay={80} className="flush-cell" style={{ background: 'var(--paper)' }}>
+          <Reveal delay={80} className="flush-cell">
             <p style={{ color: 'var(--ink-muted)', fontSize: '0.98rem', lineHeight: 1.72 }}>
               Learning Git from a tutorial feels very different from reading someone else’s
               codebase, fixing a real issue, and responding to review comments.

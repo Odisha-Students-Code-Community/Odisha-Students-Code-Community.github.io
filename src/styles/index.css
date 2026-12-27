@@ -77,16 +77,29 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Subtle vertical architectural drafting lines (Swiss poster elegance) */
 body {
   margin: 0;
   background-color: var(--concrete);
   color: var(--carbon);
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.72;
   overflow-x: hidden;
-  /* Subtle concrete paper grain overlay */
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  background-image: linear-gradient(
+    to right,
+    rgba(11, 11, 11, 0.045) 1px,
+    transparent 1px
+  );
+  background-size: clamp(72px, 12vw, 120px) 100%;
+}
+
+[data-theme='dark'] body {
+  background-image: linear-gradient(
+    to right,
+    rgba(236, 234, 228, 0.04) 1px,
+    transparent 1px
+  );
 }
 
 img {
@@ -1096,10 +1109,10 @@ p {
   letter-spacing: -0.025em;
 }
 
-/* Exposed Section Frame */
+/* Exposed Section Frame — calm open vertical rhythm */
 .sheet-section {
-  border-bottom: var(--rule);
-  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: var(--rule-hair);
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .sheet-section-head {
@@ -1107,9 +1120,9 @@ p {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: clamp(3rem, 5.5vw, 4.5rem) var(--pad-x) clamp(2rem, 4vw, 2.75rem);
-  border-bottom: var(--rule-hair);
+  gap: 1.75rem;
+  padding: clamp(4rem, 7.5vw, 6.5rem) var(--pad-x) clamp(2.25rem, 4.5vw, 3.5rem);
+  border-bottom: none;
 }
 
 .section-index {
@@ -1302,32 +1315,34 @@ p {
   border-color: var(--crimson);
 }
 
-/* 2-Col & 3-Col Airy Card Grids */
+/* 2-Col & 3-Col Borderless Poster Grids — open breathing room */
 .flush-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--card-gap);
-  padding: clamp(1.75rem, 3.5vw, 2.75rem) var(--pad-x);
+  gap: clamp(2rem, 4.5vw, 3.75rem) clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(2rem, 4vw, 3.5rem) var(--pad-x);
 }
 
 .flush-2 > .flush-cell {
-  padding: clamp(1.75rem, 3.5vw, 2.6rem);
-  border: var(--rule-hair);
-  background: var(--paper);
+  padding: clamp(0.75rem, 1.8vw, 1.25rem) 0 0;
+  border: none;
+  border-top: var(--rule-hair);
+  background: transparent;
   min-width: 0;
 }
 
 .flush-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--card-gap);
-  padding: clamp(1.75rem, 3.5vw, 2.75rem) var(--pad-x);
+  gap: clamp(2rem, 4vw, 3.25rem);
+  padding: clamp(2rem, 4vw, 3.5rem) var(--pad-x);
 }
 
 .flush-3 > .flush-cell {
-  padding: clamp(1.75rem, 3.2vw, 2.4rem);
-  border: var(--rule-hair);
-  background: var(--paper);
+  padding: clamp(0.75rem, 1.8vw, 1.25rem) 0 0;
+  border: none;
+  border-top: var(--rule-hair);
+  background: transparent;
   min-width: 0;
 }
 
@@ -1363,20 +1378,28 @@ p {
   color: var(--concrete);
 }
 
-/* 30-District Typographic Matrix (5 x 6 on desktop) */
+/* 30-District Typographic Matrix — clean open hairline list */
 .district-matrix {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.75rem;
-  padding: clamp(1.75rem, 3.5vw, 2.5rem) var(--pad-x);
+  gap: 0.35rem 1.75rem;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem) var(--pad-x);
 }
 
 .district-item {
-  padding: 1.05rem 1.15rem;
-  border: var(--rule-hair);
-  background: var(--paper);
+  padding: 0.9rem 0;
+  border: none;
+  border-bottom: var(--rule-hair);
+  background: transparent;
   display: flex;
   align-items: center;
+  transition: color 0.14s ease, padding-left 0.14s ease;
+}
+
+.district-item:hover {
+  background: transparent;
+  color: var(--crimson);
+  padding-left: 0.35rem;
 }
 
 .district-item:hover {
@@ -1559,26 +1582,28 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 78px;
-  padding: 1.25rem 1.5rem;
-  border: var(--rule-hair);
-  background: var(--paper);
+  min-height: 84px;
+  padding: 1.25rem 0;
+  border: none;
+  border-bottom: var(--rule-hair);
+  background: transparent;
   color: var(--carbon);
-  margin-bottom: 0.75rem;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  margin-bottom: 0;
+  transition: color 0.14s ease, padding-left 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.channel-row:last-child {
-  margin-bottom: 0;
+.channel-row:first-child {
+  border-top: var(--rule-hair);
 }
 
 .channel-row:hover {
-  background: var(--carbon);
-  color: var(--concrete);
+  background: transparent;
+  color: var(--crimson);
+  padding-left: 0.45rem;
 }
 
 .channel-row:hover .channel-note {
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-muted);
 }
 
 .channel-row:hover .channel-arrow {
@@ -1617,17 +1642,21 @@ p {
 .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding: clamp(1.75rem, 3.5vw, 2.5rem) var(--pad-x);
+  padding: 0 var(--pad-x) clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .faq-item {
-  border: var(--rule-hair);
-  background: var(--paper);
+  border: none;
+  border-bottom: var(--rule-hair);
+  background: transparent;
+}
+
+.faq-item:first-child {
+  border-top: var(--rule-hair);
 }
 
 .faq-item.is-open {
-  border-color: var(--carbon);
+  background: transparent;
 }
 
 .faq-trigger {
@@ -1636,7 +1665,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: 1.45rem 1.6rem;
+  padding: 1.65rem 0;
   border: none;
   background: transparent;
   text-align: left;
@@ -1644,7 +1673,11 @@ p {
 }
 
 .faq-trigger:hover {
-  background: var(--concrete-dim);
+  background: transparent;
+}
+
+.faq-trigger:hover .faq-q {
+  color: var(--crimson);
 }
 
 .faq-q {
@@ -1667,11 +1700,11 @@ p {
 }
 
 .faq-answer {
-  padding: 0 1.6rem 1.6rem;
+  padding: 0 0 1.85rem;
   max-width: 68ch;
   color: var(--ink-muted);
-  font-size: 0.96rem;
-  line-height: 1.72;
+  font-size: 0.98rem;
+  line-height: 1.78;
 }
 
 .raw-checklist {
